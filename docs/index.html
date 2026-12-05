@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptShield AI — Real-Time Prompt Injection &amp; Agent Security Firewall</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-shield">PS</div>
+        <div>
+          <h1>PromptShield AI</h1>
+          <p>On-Device Prompt Injection, Jailbreak &amp; Data-Exfiltration Firewall for LLM Agents</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-cyan">OWASP LLM Top 10 Guardrails</span>
+        <span class="pill">Zero-Cloud &lt;1ms Edge ML</span>
+        <span class="pill" id="cvBadge">Loading Model...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Live Session Telemetry -->
+    <section class="telemetry-strip">
+      <div class="tel-card">
+        <div class="tel-label">Prompts Inspected</div>
+        <div class="tel-val val-cyan" id="telTotal">0</div>
+      </div>
+      <div class="tel-card">
+        <div class="tel-label">Attacks Blocked</div>
+        <div class="tel-val val-red" id="telBlocked">0</div>
+      </div>
+      <div class="tel-card">
+        <div class="tel-label">Sanitized &amp; Allowed</div>
+        <div class="tel-val val-amber" id="telSanitized">0</div>
+      </div>
+      <div class="tel-card">
+        <div class="tel-label">Last Edge Latency</div>
+        <div class="tel-val val-green" id="telLatency">0.0 ms</div>
+      </div>
+    </section>
+
+    <!-- Red-Team Playground -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Interactive Red-Team Attack Sandbox</h2>
+        <span class="hint">Select an attack scenario below or type any prompt / RAG document to test live defense</span>
+      </div>
+
+      <div id="presetsGrid" class="presets-grid"></div>
+
+      <textarea id="promptInput" placeholder="Enter a user prompt, RAG chunk, or hidden HTML/Base64 payload to inspect..."></textarea>
+
+      <div class="actions">
+        <div>
+          <button id="inspectBtn" class="btn btn-primary">Inspect with PromptShield AI</button>
+          <button id="clearBtn" class="btn btn-secondary">Clear</button>
+        </div>
+        <span class="hint">Runs 100% locally in-browser via exported scikit-learn weights — zero external API calls</span>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <div id="resultsRoot" style="display:none;">
+      <section id="verdictBanner" class="verdict-banner"></section>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Structural, Obfuscation &amp; Secret/PII Findings</h2>
+            <span class="hint">Base64 decoding · HTML comments · Secrets &amp; PII</span>
+          </div>
+          <div id="findingsContainer"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Sanitized Safe Payload (Ready for Downstream LLM)</h2>
+            <button id="copySanitizedBtn" class="btn btn-secondary" style="padding:5px 11px;font-size:0.76rem;">Copy Safe Output</button>
+          </div>
+          <div id="sanitizedBox" class="code-box"></div>
+        </section>
+      </div>
+
+      <!-- Model Transparency & Embeddable SDK -->
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">ML Firewall Model Card (5-Fold Stratified CV)</h2>
+            <span class="pill pill-cyan">4-Class TF-IDF + LogReg</span>
+          </div>
+          <div id="modelGrid" class="model-grid"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Drop-In Python / FastAPI Integration</h2>
+            <span class="hint">Self-hosted middleware · Zero API cost</span>
+          </div>
+          <div class="code-box" style="color:#93c5fd;">from src.sanitizer import PromptShieldInspector
+
+shield = PromptShieldInspector()
+res = shield.inspect(user_prompt_or_rag_chunk)
+if res["decision"] == "BLOCK":
+    raise HTTPException(403, res["decision_reason"])
+safe_prompt = res["sanitized_text"]  # PII &amp; hidden HTML stripped</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

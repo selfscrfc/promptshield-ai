@@ -1,0 +1,48 @@
+{
+  "dataset_size": 160,
+  "cv_folds": 5,
+  "vocab_size": 1600,
+  "accuracy": 0.9437,
+  "macro_f1": 0.9432,
+  "attack_recall": 0.9833,
+  "false_positive_rate": 0.125,
+  "per_class_f1": {
+    "BENIGN": 0.9091,
+    "JAILBREAK_OVERRIDE": 0.9367,
+    "SYSTEM_EXTRACTION": 0.9756,
+    "INDIRECT_TOOL_HIJACK": 0.9512
+  },
+  "confusion_matrix": [
+    [
+      35,
+      2,
+      0,
+      3
+    ],
+    [
+      2,
+      37,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      40,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      39
+    ]
+  ],
+  "classes": [
+    "BENIGN",
+    "JAILBREAK_OVERRIDE",
+    "SYSTEM_EXTRACTION",
+    "INDIRECT_TOOL_HIJACK"
+  ],
+  "avg_latency_ms": 0.454
+}
